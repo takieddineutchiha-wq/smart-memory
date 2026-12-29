@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الذاكرة الذكية</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* متغيرات الوضع الفاتح (الافتراضي) */
+    :root {
+      --bg-overlay: rgba(247, 246, 251, 0.88);
+      --header-bg: linear-gradient(135deg, rgba(9, 8, 15, 0.96), rgba(35, 25, 66, 0.94));
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --panel-bg: rgba(255, 255, 255, 0.97);
+      --input-bg: #ffffff;
+      --form-bg: #f4f2fa;
+      --text-main: #12101c;
+      --text-muted: #6b687a;
+      --border: rgba(124, 58, 237, 0.18);
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-deep: #4c1d95;
+      --badge-bg: #f3efff;
+      --badge-text: #4c1d95;
+      --shadow: 0 14px 40px rgba(9, 8, 15, 0.12);
+      --glow: 0 0 28px rgba(124, 58, 237, 0.3);
+      --radius: 20px;
+    }
+
+    /* متغيرات الوضع الداكن */
+    body.dark-mode {
+      --bg-overlay: rgba(9, 8, 15, 0.88);
+      --header-bg: linear-gradient(135deg, rgba(5, 4, 10, 0.98), rgba(46, 16, 101, 0.94));
+      --card-bg: rgba(20, 17, 34, 0.94);
+      --panel-bg: rgba(20, 17, 34, 0.96);
+      --input-bg: #0f0d1a;
+      --form-bg: #181428;
+      --text-main: #f8f7fc;
+      --text-muted: #b8b2cf;
+      --border: rgba(167, 139, 250, 0.28);
+      --badge-bg: rgba(124, 58, 237, 0.22);
+      --badge-text: #ddd6fe;
+      --shadow: 0 16px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-main);
+      line-height: 1.65;
+     
+      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: var(--header-bg);
+      padding: 28px 20px 36px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      box-shadow: var(--glow);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #ddd6fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 0.96rem;
+      color: #c4b5fd;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--purple);
+      border-color: var(--purple-light);
+      box-shadow: var(--glow);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      background: var(--input-bg);
+      padding: 8px 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      box-shadow: 0 18px 42px rgba(9, 8, 15, 0.28);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1.05rem;
+      padding: 10px 14px;
+      color: var(--text-main);
+      background: transparent;
+    }
+
+    .search-box button {
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .search-box button:hover {
+      box-shadow: var(--glow);
+      opacity: 0.94;
+    }
+
+    main {
+      padding: 26px 20px 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #09080f, var(--purple), var(--purple-light));
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--purple);
+      box-shadow: 0 20px 44px rgba(124, 58, 237, 0.22);
+    }
+
+    .icon-wrap {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #09080f, #2e1065);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .card h2 {
+      font-size: 1.28rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .panel {
+      display: none;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.45rem;
+      color: var(--text-main);
+      font-weight: 800;
+    }
+
+    .form-box {
+      background: var(--form-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      background: var(--input-bg);
+      color: var(--text-main);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-dark {
+      background: #09080f;
+      color: #ffffff;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--purple);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .item h3 {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .item small {
+      color: var(--purple-light);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    body:not(.dark-mode) .item small {
+      color: var(--purple-deep);
+    }
+
+    .item p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .btn-delete {
+      background: #1f1b2e;
+      color: #f5f3ff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .btn-delete:hover {
+      background: #dc2626;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px;
+      background: var(--form-bg);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 22px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="brand-title">
+          <div class="logo-mark">✨</div>
+          <div>
+            <h1>الذاكرة الذكية</h1>
+            <p>مساحتكِ اليومية الفاخرة لحفظ كل ما يهمّكِ في مكان واحد</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggle" class="action-btn" onclick="toggleTheme()">🌙 الوضع الداكن</button>
+          <button class="action-btn" onclick="showHome()">الرئيسية</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="globalSearch" type="text" placeholder="ابحثي في الأرشيف، المذكرة، التنبيهات، العائلة، أو الوصفات..." oninput="runSearch(this.value)" />
+        <button onclick="openSection('search')">بحث ذكي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="homeGrid" class="grid">
+      <div class="card" onclick="openSection('archive')">
+        <div class="icon-wrap">📁</div>
+        <h2>1. الأرشيف</h2>
+        <p>حفظ الوثائق والفواتير والملفات المهمة</p>
+        <span class="badge" id="count-archive">0 عناصر</span>
+      </div>
+
+      <div class="card" onclick="openSection('search')">
+        <div class="icon-wrap">🔍</div>
+        <h2>2. البحث الذكي</h2>
+        <p>العثور على أي معلومة في جميع الأقسام فوراً</p>
+        <span class="badge">بحث شامل</span>
+      </div>
+
+      <div class="card" onclick="openSection('alerts')">
+        <div class="icon-wrap">🔔</div>
+        <h2>3. التنبيهات</h2>
+        <p>مواعيد الأدوية، الطبيب، والمناسبات</p>
+        <span class="badge" id="count-alerts">0 عناصر</span>
+      </div>
+
+      <div class="card" onclick="openSection('notes')">
+        <div class="icon-wrap">📝</div>
+        <h2>4. المذكرة</h2>
+        <p>ملاحظات سريعة، قائمة المشتريات واليوميات</p>
+        <span class="badge" id="count-notes">0 عناصر</span>
+      </div>
+
+      <div class="card" onclick="openSection('family')">
+        <div class="icon-wrap">👨‍👩‍👧‍👦</div>
+        <h2>5. العائلة</h2>
+        <p>بيانات أفراد العائلة وأرقام الطوارئ والأعياد</p>
+        <span class="badge" id="count-family">0 عناصر</span>
+      </div>
+
+      <div class="card" onclick="openSection('recipes')">
+        <div class="icon-wrap">🍲</div>
+        <h2>6. الوصفات</h2>
+        <p>دفتر الطبخ والمقادير والحلويات المفضلة</p>
+        <span class="badge" id="count-recipes">0 عناصر</span>
+      </div>
+    </section>
+
+    <section id="sectionPanel" class="panel">
+      <div class="panel-header">
+        <h2 id="panelTitle">القسم</h2>
+        <button class="btn-dark" onclick="showHome()">← العودة للأقسام</button>
+      </div>
+
+      <div id="sectionForm" class="form-box">
+        <div class="form-row">
+          <input id="itemTitle" type="text" placeholder="العنوان" />
+          <input id="itemDate" type="date" />
+        </div>
+        <textarea id="itemDetails" rows="3" placeholder="اكتبي التفاصيل هنا..."></textarea>
+        <div style="margin-top: 12px;">
+          <button class="btn-primary" onclick="addItem()">+ حفظ في القسم</button>
+        </div>
+      </div>
+
+      <div id="itemsList" class="items-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    مشروع <strong>«الذاكرة الذكية»</strong> — جميع البيانات وتفضيل الوضع تُحفظ تلقائياً على جهازكِ
+  </footer>
+
+  <script>
+    /* نظام تبديل الوضع الداكن والفاتح وحفظ الاختيار */
+    const themeKey = 'smart_memory_theme';
+    function applyTheme(theme) {
+      const btn = document.getElementById('themeToggle');
+      if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
+        btn.textContent = '☀️ الوضع الفاتح';
+      } else {
+        document.body.classList.remove('dark-mode');
+        btn.textContent = '🌙 الوضع الداكن';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      const theme = isDark ? 'dark' : 'light';
+      localStorage.setItem(themeKey, theme);
+      applyTheme(theme);
+    }
+
+    applyTheme(localStorage.getItem(themeKey) || 'light');
+
+    /* بيانات الأقسام */
+    const sectionMeta = {
+      archive: { title: '📁 الأرشيف', addable: true },
+      search:  { title: '🔍 نتائج البحث الذكي', addable: false },
+      alerts:  { title: '🔔 التنبيهات', addable: true },
+      notes:   { title: '📝 المذكرة', addable: true },
+      family:  { title: '👨‍👩‍👧‍👦 العائلة', addable: true },
+      recipes: { title: '🍲 الوصفات', addable: true }
+    };
+
+    const storageKey = 'smart_memory_lux_v1';
+    let currentSection = null;
+
+    function loadData() {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) return JSON.parse(saved);
+      return {
+        archive: [{ title: 'ضمان الثلاجة', date: '2026-01-15', details: 'محفوظ في الدرج الأيمن - مدة الضمان سنتان' }],
+        alerts:  [{ title: 'موعد دواء المساء', date: '2026-12-29', details: 'الساعة 8:00 مساءً بعد العشاء' }],
+        notes:   [{ title: 'قائمة المشتريات', date: '2026-12-29', details: 'حليب، خبز، خضار طازجة، قهوة' }],
+        family:  [{ title: 'أحمد (الابن)', date: '1998-05-12', details: 'رقم الهاتف: 0550000000' }],
+        recipes: [{ title: 'شوربة العدس', date: '2026-12-20', details: 'عدس أحمر، جزر، بصل، كمون، ملح وزيت زيتون' }]
+      };
+    }
+
+    let data = loadData();
+
+    function saveData() {
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      updateCounts();
+    }
+
+    function updateCounts() {
+      ['archive', 'alerts', 'notes', 'family', 'recipes'].forEach(key => {
+        const el = document.getElementById('count-' + key);
+        if (el) el.textContent = `${data[key].length} عناصر`;
+      });
+    }
+
+    function showHome() {
+      currentSection = null;
+      document.getElementById('homeGrid').style.display = 'grid';
+      document.getElementById('sectionPanel').classList.remove('active');
+    }
+
+    function openSection(key) {
+      currentSection = key;
+      document.getElementById('homeGrid').style.display = 'none';
+      document.getElementById('sectionPanel').classList.add('active');
+      document.getElementById('panelTitle').textContent = sectionMeta[key].title;
+      document.getElementById('sectionForm').style.display = sectionMeta[key].addable ? 'block' : 'none';
+
+      if (key === 'search') {
+        runSearch(document.getElementById('globalSearch').value);
+      } else {
+        renderItems(data[key], key);
+      }
+    }
+
+    function addItem() {
+      const title = document.getElementById('itemTitle').value.trim();
+      const date = document.getElementById('itemDate').value;
+      const details = document.getElementById('itemDetails').value.trim();
+
+      if (!title) {
+        alert('يرجى كتابة عنوان أولاً.');
+        return;
+      }
+
+      data[currentSection].unshift({ title, date, details });
+      saveData();
+
+      document.getElementById('itemTitle').value = '';
+      document.getElementById('itemDate').value = '';
+      document.getElementById('itemDetails').value = '';
+      renderItems(data[currentSection], currentSection);
+    }
+
+    function deleteItem(section, index) {
+      data[section].splice(index, 1);
+      saveData();
+      if (currentSection === 'search') {
+        runSearch(document.getElementById('globalSearch').value);
+      } else {
+        renderItems(data[currentSection], currentSection);
+      }
+    }
+
+    function renderItems(list, sectionKey) {
+      const container = document.getElementById('itemsList');
+      if (!list || list.length === 0) {
+        container.innerHTML = '<div class="empty">لا توجد عناصر مضافة بعد.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => `
+        <div class="item">
+          <div>
+            <h3>${item.title}</h3>
+            <small>${item.date ? 'التاريخ: ' + item.date : ''}</small>
+            <p>${item.details || ''}</p>
+          </div>
+          <button class="btn-delete" onclick="deleteItem('${sectionKey}', ${idx})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function runSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        if (currentSection === 'search') {
+          document.getElementById('itemsList').innerHTML = '<div class="empty">اكتبي كلمة في شريط البحث بالأعلى للبحث في جميع الأقسام.</div>';
+        }
+        return;
+      }
+
+      currentSection = 'search';
+      document.getElementById('homeGrid').style.display = 'none';
+      document.getElementById('sectionPanel').classList.add('active');
+      document.getElementById('panelTitle').textContent = `🔍 نتائج البحث عن: "${query}"`;
+      document.getElementById('sectionForm').style.display = 'none';
+
+      const results = [];
+      ['archive', 'alerts', 'notes', 'family', 'recipes'].forEach(sec => {
+        data[sec].forEach((item, idx) => {
+          const text = `${item.title} ${item.details} ${item.date}`.toLowerCase();
+          if (text.includes(q)) {
+            results.push({ ...item, sec, idx });
+          }
+        });
+      });
+
+      const container = document.getElementById('itemsList');
+      if (results.length === 0) {
+        container.innerHTML = '<div class="empty">لم يتم العثور على نتائج مطابقة.</div>';
+        return;
+      }
+
+      container.innerHTML = results.map(r => `
+        <div class="item">
+          <div>
+            <small>القسم: ${sectionMeta[r.sec].title}</small>
+            <h3>${r.title}</h3>
+            <small>${r.date ? 'التاريخ: ' + r.date : ''}</small>
+            <p>${r.details || ''}</p>
+          </div>
+          <button class="btn-delete" onclick="deleteItem('${r.sec}', ${r.idx})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    updateCounts();
+  </script>
+</body>
+</html>
